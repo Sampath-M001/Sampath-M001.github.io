@@ -502,7 +502,7 @@ const jobs=[
      'Streamlined payroll workflows and ensured accurate processing of attendance and compensation records.',
      'Took part in application testing, debugging and feature optimisation in a structured development environment.']}];
 $('#tl').innerHTML=jobs.map((j,i)=>`<article class="job card rv" style="--d:${i*.08}s"><div class="jh"><h3>${j.r}</h3><span class="when">${j.w}</span></div><div class="org">${j.o}</div><ul>${j.b.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
-const edu=[['2025','B.E. Computer Science','Visvesvaraya Technological University'],['2021','Pre-University (PUC), Science','Chetan PU Science College, Hubli'],['2019','10th Standard (KSEEB)','S T P M B English Medium School']];
+const edu=[['2026','B.E. Computer Science','Visvesvaraya Technological University'],['2021','Pre-University (PUC), Science','Chetan PU Science College, Hubli'],['2019','10th Standard (KSEEB)','S T P M B English Medium School']];
 $('#edu').innerHTML=edu.map(([y,d,s],i)=>`<div class="card rv" style="--d:${i*.08}s"><div class="yr">${y}</div><h3>${d}</h3><p>${s}</p></div>`).join('');
 
 // contact list

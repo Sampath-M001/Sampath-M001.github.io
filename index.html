@@ -203,6 +203,10 @@ header.nav.solid{background:color-mix(in srgb,var(--bg2) 82%,transparent);backdr
 .plinks{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .plinks a{font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--line);border-radius:12px;padding:11px 16px;transition:border-color .2s}
 .plinks a:hover{border-color:var(--sky)}
+.shot{display:block;margin-top:18px;border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--sh)}
+.shot img{display:block;width:100%;height:auto;transition:transform .4s}.shot:hover img{transform:scale(1.02)}
+.demo-login{margin-top:14px;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--sky) 10%,transparent);color:var(--mute);font-size:14px}
+.demo-login b{color:var(--ink)}.demo-login code{font:500 13px "JetBrains Mono",monospace;color:var(--ink);background:color-mix(in srgb,var(--sky) 14%,transparent);padding:1px 6px;border-radius:6px}
 @media(max-width:820px){.pgrid{grid-template-columns:minmax(0,1fr)}}
 /* experience */
 .tl{position:relative;display:grid;gap:22px;padding-left:34px;max-width:900px}
@@ -356,9 +360,13 @@ footer .soc{margin:0}@media(min-width:700px){footer .wrap{padding-right:64px}}fo
     <li>Role-based access control for Store Admins, Branch Managers and Cashiers.</li>
     <li>Inventory management, billing, order processing, cart management and analytics modules.</li>
     <li>Secure REST APIs with JWT authentication.</li>
-    <li>Optimised database schemas using JPA/Hibernate for scalable business operations.</li></ul></div>
+    <li>Optimised database schemas using JPA/Hibernate for scalable business operations.</li>
+    <li>Branch-wise stock with low-stock alerts, refunds that restock items, customer loyalty points and cashier shift reports.</li>
+    <li>Sales dashboards with charts for store owners and branch managers.</li></ul></div>
    <div class="pane" data-pane="st"><div class="tags"><span class="tag">React.js</span><span class="tag">JavaScript</span><span class="tag">Spring Boot</span><span class="tag">Java</span><span class="tag">REST APIs</span><span class="tag">JWT</span><span class="tag">JPA / Hibernate</span><span class="tag">MySQL</span></div></div>
+   <a class="shot" href="https://raw.githubusercontent.com/Sampath-M001/Multi-Store-POS-System/main/docs/screenshots/pos-terminal.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/Sampath-M001/Multi-Store-POS-System/main/docs/screenshots/pos-terminal.png" alt="Cashier checkout screen of the POS system" loading="lazy" width="1280" height="800"></a>
    <div class="plinks" id="posLinks"></div>
+   <div class="demo-login"><b>Try the live demo:</b> sign in as <code>owner@pos.com</code>, <code>manager@pos.com</code> or <code>cashier@pos.com</code> with password <code>password123</code>. It runs on a free server, so the first load can take up to a minute.</div>
   </div>
   <div class="arch" aria-label="System architecture">
    <small>How a request flows · click a layer</small>
@@ -381,7 +389,7 @@ footer .soc{margin:0}@media(min-width:700px){footer .wrap{padding-right:64px}}fo
   </article>
   <div class="more rv" style="--d:.08s">
    <h3>More on GitHub</h3>
-   <p>Code, experiments and new projects will appear on my GitHub as I publish them.</p>
+   <p>The full source of my POS system is public on GitHub, and more projects will follow as I publish them.</p>
    <div><a class="btn pri" href="https://github.com/Sampath-M001" target="_blank" rel="noopener">Visit my GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
   </div>
  </div>
@@ -486,7 +494,7 @@ setA(0);$('#arch').addEventListener('click',e=>{const l=e.target.closest('.layer
 // project tabs
 $('.ptabs').addEventListener('click',e=>{const b=e.target.closest('.ptab');if(!b)return;$$('.ptab').forEach(t=>t.setAttribute('aria-selected',t===b));$$('.pane').forEach(p=>p.classList.toggle('on',p.dataset.pane===b.dataset.p))});
 // Project links: put a repo or demo URL here and buttons appear.
-const plinks={posLinks:{gh:'',demo:''},payLinks:{gh:'',demo:''}};
+const plinks={posLinks:{gh:'https://github.com/Sampath-M001/Multi-Store-POS-System',demo:'https://sampath-pos-demo.onrender.com'},payLinks:{gh:'',demo:''}};
 Object.entries(plinks).forEach(([id,l])=>{$('#'+id).innerHTML=[l.demo&&`<a href="${l.demo}" target="_blank" rel="noopener">Live demo ↗</a>`,l.gh&&`<a href="${l.gh}" target="_blank" rel="noopener">Source code ↗</a>`].filter(Boolean).join('')});
 
 // experience + education
